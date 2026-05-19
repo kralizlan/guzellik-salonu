@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bella Studio – Güzellik & Bakım Salonu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #c9836a;
+      --rose-dk: #a8614c;
+      --gold:    #d4a853;
+      --cream:   #fdf6ef;
+      --dark:    #2c2523;
+      --gray:    #6b5f5b;
+      --light:   #f5ede6;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(253,246,239,.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 20px rgba(44,37,35,.08);
+      transition: padding .3s;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem; font-weight: 700;
+      color: var(--rose-dk);
+      letter-spacing: 1px;
+    }
+    .logo span { color: var(--gold); }
+    nav ul { list-style: none; display: flex; gap: 34px; }
+    nav ul a {
+      text-decoration: none; font-size: .88rem; font-weight: 700;
+      letter-spacing: 1.2px; text-transform: uppercase; color: var(--dark);
+      position: relative; padding-bottom: 4px;
+      transition: color .25s;
+    }
+    nav ul a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--rose);
+      transition: width .3s;
+    }
+    nav ul a:hover { color: var(--rose); }
+    nav ul a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--rose); color: #fff !important;
+      padding: 9px 22px; border-radius: 30px;
+      transition: background .25s !important;
+    }
+    .nav-cta:hover { background: var(--rose-dk) !important; color: #fff !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(44,37,35,.55) 0%, rgba(201,131,106,.3) 100%),
+                  url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 0 20px;
+    }
+    .hero-inner { max-width: 700px; }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid rgba(212,168,83,.7);
+      color: var(--gold);
+      letter-spacing: 3px; font-size: .75rem; font-weight: 700;
+      text-transform: uppercase;
+      padding: 6px 20px; border-radius: 30px;
+      margin-bottom: 22px;
+    }
+    #hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      color: #fff; line-height: 1.15; margin-bottom: 20px;
+    }
+    #hero h1 em { color: var(--gold); font-style: italic; }
+    #hero p {
+      font-size: 1.1rem; color: rgba(255,255,255,.85);
+      max-width: 520px; margin: 0 auto 36px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--rose); color: #fff;
+      padding: 15px 38px; border-radius: 40px;
+      font-weight: 700; letter-spacing: 1px; font-size: .95rem;
+      text-decoration: none;
+      box-shadow: 0 8px 28px rgba(201,131,106,.45);
+      transition: transform .25s, box-shadow .25s, background .25s;
+    }
+    .btn-primary:hover {
+      background: var(--rose-dk); transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(201,131,106,.55);
+    }
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid rgba(255,255,255,.6); color: #fff;
+      padding: 13px 34px; border-radius: 40px;
+      font-weight: 700; letter-spacing: 1px; font-size: .95rem;
+      text-decoration: none; margin-left: 14px;
+      transition: background .25s, border-color .25s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.15); border-color: #fff; }
+
+    /* ── SECTION HEADER ── */
+    .sec-header { text-align: center; margin-bottom: 56px; }
+    .sec-label {
+      display: inline-block;
+      font-size: .72rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--rose);
+      margin-bottom: 10px;
+    }
+    .sec-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--dark);
+    }
+    .sec-header p { color: var(--gray); max-width: 520px; margin: 12px auto 0; }
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      border-radius: 2px; margin: 14px auto 0;
+    }
+
+    /* ── STATS STRIP ── */
+    #stats {
+      background: var(--dark);
+      display: flex; flex-wrap: wrap;
+      justify-content: center; gap: 0;
+    }
+    .stat {
+      flex: 1 1 200px;
+      text-align: center; padding: 42px 24px;
+      border-right: 1px solid rgba(255,255,255,.08);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem; color: var(--gold); font-weight: 700;
+    }
+    .stat-lbl { font-size: .82rem; color: rgba(255,255,255,.55); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+
+    /* ── SERVICES ── */
+    #hizmetler { padding: 100px 6%; background: var(--cream); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px; max-width: 1200px; margin: 0 auto;
+    }
+    .service-card {
+      background: #fff; border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(44,37,35,.07);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 48px rgba(44,37,35,.13);
+    }
+    .service-img {
+      position: relative; height: 220px; overflow: hidden;
+    }
+    .service-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s;
+    }
+    .service-card:hover .service-img img { transform: scale(1.07); }
+    .service-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: var(--gold); color: #fff;
+      font-size: .7rem; font-weight: 700; letter-spacing: 1px;
+      padding: 4px 12px; border-radius: 20px; text-transform: uppercase;
+    }
+    .service-body { padding: 22px 24px 26px; }
+    .service-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--dark); margin-bottom: 8px;
+    }
+    .service-body p { font-size: .88rem; color: var(--gray); margin-bottom: 16px; }
+    .service-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 14px; border-top: 1px solid #f0e8e2;
+    }
+    .price { font-size: 1.3rem; font-weight: 700; color: var(--rose-dk); }
+    .price span { font-size: .78rem; font-weight: 400; color: var(--gray); }
+    .duration { font-size: .8rem; color: var(--gray); }
+    .duration svg { vertical-align: -2px; margin-right: 3px; }
+
+    /* ── PRICE TABLE ── */
+    #fiyatlar { padding: 100px 6%; background: var(--light); }
+    .price-wrap { max-width: 860px; margin: 0 auto; }
+    .price-category { margin-bottom: 42px; }
+    .price-cat-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; color: var(--rose-dk);
+      border-bottom: 2px solid var(--rose);
+      padding-bottom: 10px; margin-bottom: 0;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .price-cat-title svg { color: var(--gold); }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(201,131,106,.14);
+      transition: background .2s;
+    }
+    .price-row:hover { background: rgba(201,131,106,.06); border-radius: 8px; }
+    .price-row-name { font-size: .95rem; color: var(--dark); }
+    .price-row-detail { font-size: .8rem; color: var(--gray); margin-top: 2px; }
+    .price-row-price {
+      font-weight: 700; font-size: 1.05rem;
+      color: var(--rose-dk); white-space: nowrap;
+    }
+
+    /* ── GALLERY ── */
+    #galeri { padding: 100px 6%; background: var(--dark); }
+    #galeri .sec-header h2 { color: #fff; }
+    #galeri .sec-label { color: var(--gold); }
+    #galeri .sec-header p { color: rgba(255,255,255,.55); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 220px 220px;
+      gap: 14px; max-width: 1200px; margin: 0 auto;
+    }
+    .gallery-grid .g1 { grid-column: span 2; grid-row: span 2; }
+    .gallery-item {
+      overflow: hidden; border-radius: 12px;
+      position: relative; cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s;
+      display: block;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(44,37,35,.5) 100%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ── TESTIMONIALS ── */
+    #yorumlar { padding: 100px 6%; background: var(--cream); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 26px; max-width: 1200px; margin: 0 auto;
+    }
+    .review-card {
+      background: #fff; border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: 0 4px 24px rgba(44,37,35,.07);
+      position: relative;
+    }
+    .review-card::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; line-height: 1;
+      color: var(--rose); opacity: .15;
+      position: absolute; top: 10px; left: 18px;
+      pointer-events: none;
+    }
+    .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 14px; }
+    .review-text { font-size: .93rem; color: var(--gray); line-height: 1.8; margin-bottom: 20px; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--rose);
+    }
+    .reviewer-name { font-weight: 700; font-size: .9rem; color: var(--dark); }
+    .reviewer-tag { font-size: .78rem; color: var(--rose); }
+
+    /* ── APPOINTMENT ── */
+    #randevu {
+      padding: 100px 6%;
+      background: linear-gradient(135deg, var(--rose-dk) 0%, #8b4a3a 100%);
+      position: relative; overflow: hidden;
+    }
+    #randevu::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.05);
+      pointer-events: none;
+    }
+    #randevu::after {
+      content: '';
+      position: absolute; bottom: -120px; left: -60px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      pointer-events: none;
+    }
+    .randevu-inner {
+      max-width: 860px; margin: 0 auto; text-align: center;
+      position: relative; z-index: 1;
+    }
+    #randevu .sec-label { color: var(--gold); }
+    #randevu h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem); color: #fff; margin-bottom: 16px;
+    }
+    #randevu p { color: rgba(255,255,255,.8); font-size: 1.05rem; margin-bottom: 44px; }
+    .phone-cta {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: #fff; border-radius: 60px;
+      padding: 18px 44px;
+      text-decoration: none;
+      box-shadow: 0 12px 40px rgba(0,0,0,.2);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .phone-cta:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+    .phone-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--rose);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(201,131,106,.5); }
+      50%      { box-shadow: 0 0 0 12px rgba(201,131,106,0); }
+    }
+    .phone-text .lbl {
+      font-size: .72rem; font-weight: 700; letter-spacing: 2px;
+      color: var(--gray); text-transform: uppercase;
+    }
+    .phone-text .num {
+      font-size: 1.6rem; font-weight: 700; color: var(--dark);
+      letter-spacing: 1px;
+    }
+    .appt-info {
+      display: flex; justify-content: center; gap: 40px;
+      margin-top: 50px; flex-wrap: wrap;
+    }
+    .appt-info-item { text-align: center; color: rgba(255,255,255,.75); }
+    .appt-info-item strong { display: block; color: #fff; font-size: 1rem; margin-bottom: 3px; }
+    .appt-info-item span { font-size: .83rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a1412;
+      padding: 64px 6% 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 44px; max-width: 1200px; margin: 0 auto 50px;
+    }
+    .footer-brand .logo { font-size: 1.5rem; display: block; margin-bottom: 14px; }
+    .footer-brand p { font-size: .87rem; color: rgba(255,255,255,.45); line-height: 1.8; }
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: #fff; margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a {
+      text-decoration: none; font-size: .87rem;
+      color: rgba(255,255,255,.45);
+      transition: color .2s;
+    }
+    .footer-col ul a:hover { color: var(--rose); }
+    .footer-col address { font-style: normal; font-size: .87rem; color: rgba(255,255,255,.45); line-height: 1.9; }
+    .footer-col address a { color: rgba(255,255,255,.45); text-decoration: none; transition: color .2s; }
+    .footer-col address a:hover { color: var(--gold); }
+    .social-links { display: flex; gap: 12px; margin-top: 18px; }
+    .social-links a {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.45); text-decoration: none;
+      font-size: .9rem; transition: background .25s, border-color .25s, color .25s;
+    }
+    .social-links a:hover { background: var(--rose); border-color: var(--rose); color: #fff; }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .8rem; color: rgba(255,255,255,.3); flex-wrap: wrap; gap: 10px;
+    }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ── SCROLL TOP ── */
+    #scrollTop {
+      position: fixed; bottom: 30px; right: 30px;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--rose); color: #fff;
+      border: none; cursor: pointer; font-size: 1.1rem;
+      box-shadow: 0 6px 20px rgba(201,131,106,.4);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .3s, transform .3s;
+      z-index: 999;
+    }
+    #scrollTop.visible { opacity: 1; transform: translateY(0); }
+    #scrollTop:hover { background: var(--rose-dk); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+      .gallery-grid .g1 { grid-column: span 2; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid .g1 { grid-column: span 1; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .appt-info { flex-direction: column; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <span class="logo">Bella <span>Studio</span></span>
+  <ul>
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#fiyatlar">Fiyatlar</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#yorumlar">Yorumlar</a></li>
+    <li><a href="#randevu" class="nav-cta">Randevu Al</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">✦ Premium Güzellik Deneyimi ✦</span>
+    <h1>Güzelliğinizi<br><em>Keşfedin</em></h1>
+    <p>Profesyonel ekibimizle saç, cilt ve nail art hizmetlerinde kendinizi en iyi hissettirin.</p>
+    <a href="#randevu" class="btn-primary">Randevu Al</a>
+    <a href="#hizmetler" class="btn-outline">Hizmetleri Gör</a>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<section id="stats">
+  <div class="stat">
+    <div class="stat-num">8+</div>
+    <div class="stat-lbl">Yıllık Deneyim</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3.200+</div>
+    <div class="stat-lbl">Mutlu Müşteri</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">25+</div>
+    <div class="stat-lbl">Hizmet Çeşidi</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-lbl">Ortalama Puan</div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="hizmetler">
+  <div class="sec-header">
+    <span class="sec-label">Neler Sunuyoruz</span>
+    <h2>Hizmetlerimiz</h2>
+    <div class="divider"></div>
+    <p>Her hizmet, en kaliteli ürünler ve uzman eller ile sunulmaktadır.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Saç Kesimi" />
+        <span class="service-badge">Popüler</span>
+      </div>
+      <div class="service-body">
+        <h3>Saç Kesimi & Şekillendirme</h3>
+        <p>Yüz hatlarınıza uygun modern kesim ve profesyonel şekillendirme.</p>
+        <div class="service-footer">
+          <div class="price">250 ₺ <span>den başlayan</span></div>
+          <div class="duration">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            45 dk
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" alt="Saç Boyama" />
+      </div>
+      <div class="service-body">
+        <h3>Saç Boyama & Balayage</h3>
+        <p>Ombre, balayage, highlights ve tam boya seçenekleriyle hayalinizdeki renk.</p>
+        <div class="service-footer">
+          <div class="price">600 ₺ <span>den başlayan</span></div>
+          <div class="duration">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            2–3 sa
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Cilt Bakımı" />
+        <span class="service-badge">Yeni</span>
+      </div>
+      <div class="service-body">
+        <h3>Cilt Bakımı & Maske</h3>
+        <p>Derin temizlik, nem, anti-aging ve aydınlatıcı cilt bakım protokolleri.</p>
+        <div class="service-footer">
+          <div class="price">450 ₺ <span>den başlayan</span></div>
+          <div class="duration">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            60 dk
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1604902396830-aca29e19b067?w=600&q=80" alt="Manikür" />
+      </div>
+      <div class="service-body">
+        <h3>Manikür & Nail Art</h3>
+        <p>Kalıcı oje, jel tırnak, nail art tasarım ve klasik manikür hizmetleri.</p>
+        <div class="service-footer">
+          <div class="price">200 ₺ <span>den başlayan</span></div>
+          <div class="duration">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            50 dk
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Kaş & Kirpik" />
+      </div>
+      <div class="service-body">
+        <h3>Kaş Tasarımı & Kirpik</h3>
+        <p>Ipek kirpik, lifting, kaş laminasyonu ve microblading uygulamaları.</p>
+        <div class="service-footer">
+          <div class="price">350 ₺ <span>den başlayan</span></div>
+          <div class="duration">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            75 dk
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80" alt="Masaj" />
+        <span class="service-badge">Öne Çıkan</span>
+      </div>
+      <div class="service-body">
+        <h3>Masaj & Vücut Bakımı</h3>
+        <p>Klasik, aromaterapi ve lenf drenaj masajı ile tam vücut dinginliği.</p>
+        <div class="service-footer">
+          <div class="price">500 ₺ <span>den başlayan</span></div>
+          <div class="duration">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            60 dk
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PRICE TABLE ── -->
+<section id="fiyatlar">
+  <div class="sec-header">
+    <span class="sec-label">Şeffaf Fiyatlandırma</span>
+    <h2>Fiyat Listesi</h2>
+    <div class="divider"></div>
+    <p>Tüm fiyatlarımız hizmet kalitesini yansıtır ve değişkenlik göstermez.</p>
+  </div>
+  <div class="price-wrap">
+
+    <div class="price-category">
+      <h3 class="price-cat-title">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 4-3.5 8-7 11C8.5 17 5 13 5 9a7 7 0 0 1 7-7z"/></svg>
+        Saç Hizmetleri
+      </h3>
+      <div class="price-row"><div><div class="price-row-name">Saç Kesimi (Kadın)</div><div class="price-row-detail">Yıkama + Fön dahil</div></div><div class="price-row-price">250 – 350 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Saç Kesimi (Erkek)</div></div><div class="price-row-price">150 – 200 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Saç Boyama (Tek Renk)</div><div class="price-row-detail">Uzunluğa göre değişir</div></div><div class="price-row-price">600 – 900 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Balayage / Ombre</div></div><div class="price-row-price">1.000 – 1.600 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Keratin Bakım</div></div><div class="price-row-price">800 – 1.200 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Fön & Maşa</div></div><div class="price-row-price">200 – 300 ₺</div></div>
+    </div>
+
+    <div class="price-category">
+      <h3 class="price-cat-title">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+        Cilt & Yüz Bakımı
+      </h3>
+      <div class="price-row"><div><div class="price-row-name">Klasik Yüz Bakımı</div><div class="price-row-detail">Temizlik + nemlendirme</div></div><div class="price-row-price">450 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Anti-Aging Bakım</div></div><div class="price-row-price">750 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Kömür Maskesi</div></div><div class="price-row-price">350 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Hydrafacial</div></div><div class="price-row-price">900 ₺</div></div>
+    </div>
+
+    <div class="price-category">
+      <h3 class="price-cat-title">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Tırnak & El/Ayak Bakımı
+      </h3>
+      <div class="price-row"><div><div class="price-row-name">Kalıcı Oje (Manikür)</div></div><div class="price-row-price">200 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Kalıcı Oje (Pedikür)</div></div><div class="price-row-price">250 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Jel Tırnak (Set)</div></div><div class="price-row-price">400 – 550 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Nail Art Tasarım</div><div class="price-row-detail">10 tırnak, full design</div></div><div class="price-row-price">150 – 300 ₺</div></div>
+    </div>
+
+    <div class="price-category">
+      <h3 class="price-cat-title">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Kaş, Kirpik & Epilasyon
+      </h3>
+      <div class="price-row"><div><div class="price-row-name">Ipek Kirpik (Set)</div></div><div class="price-row-price">500 – 700 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Kirpik Lifting</div></div><div class="price-row-price">400 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Kaş Laminasyonu</div></div><div class="price-row-price">350 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Ağda (Tüm Bacak)</div></div><div class="price-row-price">300 ₺</div></div>
+      <div class="price-row"><div><div class="price-row-name">Ağda (Koltuk Altı)</div></div><div class="price-row-price">100 ₺</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="galeri">
+  <div class="sec-header">
+    <span class="sec-label">Çalışmalarımız</span>
+    <h2>Galeri</h2>
+    <div class="divider"></div>
+    <p>Gerçek müşterilerimizden ilham veren dönüşümler.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item g1">
+      <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=900&q=80" alt="Saç bakımı" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1591291621164-2c6367723315?w=600&q=80" alt="Manikür" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80" alt="Cilt bakımı" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80" alt="Kaş tasarımı" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1607008829749-c0f284a49fc4?w=600&q=80" alt="Saç boyama" />
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section id="yorumlar">
+  <div class="sec-header">
+    <span class="sec-label">Müşteri Görüşleri</span>
+    <h2>Ne Diyorlar?</h2>
+    <div class="divider"></div>
+    <p>Her ziyaretten sonra güvenen ve tekrar gelen müşterilerimizin sesleri.</p>
+  </div>
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Balayage için çok araştırdım ve sonunda doğru yeri buldum. Renk mükemmel çıktı, saçlarım hiç zarar görmedi. Kesinlikle tavsiye ederim!"</p>
+      <div class="reviewer">
+        <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="Zeynep A." />
+        <div>
+          <div class="reviewer-name">Zeynep A.</div>
+          <div class="reviewer-tag">Saç Boyama Müşterisi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Cilt bakımı için ilk kez geldim, şimdi aylık düzenli müşterisi oldum. Uzmanlar çok bilgili, skin tipime uygun bir protokol hazırladılar."</p>
+      <div class="reviewer">
+        <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe5?w=100&q=80" alt="Selin K." />
+        <div>
+          <div class="reviewer-name">Selin K.</div>
+          <div class="reviewer-tag">Cilt Bakımı Müşterisi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"İpek kirpik uygulaması için farklı salonlar denedim ama Bella Studio'nun kalitesiyle kıyaslanamaz. 4 hafta boyunca hiç döküntü olmadan dayanıyor!"</p>
+      <div class="reviewer">
+        <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&q=80" alt="Merve T." />
+        <div>
+          <div class="reviewer-name">Merve T.</div>
+          <div class="reviewer-tag">Kirpik Müşterisi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">"Nail art için geldim, harika tasarımlar yaptılar. Ekip çok ilgili ve sıcakkanlı. Temizlik ve hijyen konusunda da çok titizler."</p>
+      <div class="reviewer">
+        <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=100&q=80" alt="Ayşe D." />
+        <div>
+          <div class="reviewer-name">Ayşe D.</div>
+          <div class="reviewer-tag">Nail Art Müşterisi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Aromaterapi masajı muhteşemdi. Bütün hafta yorgunluğum tek seansta gitti. Ortam da çok sakin ve huzurlu. Çok teşekkürler!"</p>
+      <div class="reviewer">
+        <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=100&q=80" alt="Fatma Y." />
+        <div>
+          <div class="reviewer-name">Fatma Y.</div>
+          <div class="reviewer-tag">Masaj Müşterisi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Kaş laminasyonu ve kirpik lifting aynı anda yaptırdım. Sonuç inanılmaz doğal ve güzel. Artık makyaj yapmadan çıkabiliyorum!"</p>
+      <div class="reviewer">
+        <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="Büşra M." />
+        <div>
+          <div class="reviewer-name">Büşra M.</div>
+          <div class="reviewer-tag">Kaş & Kirpik Müşterisi</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── APPOINTMENT ── -->
+<section id="randevu">
+  <div class="randevu-inner">
+    <span class="sec-label">Hemen Bize Ulaşın</span>
+    <h2>Randevu Almak<br>Çok Kolay!</h2>
+    <p>Telefon ile bizi arayın, size uygun gün ve saati birlikte belirleyelim.</p>
+
+    <a href="tel:+905321234567" class="phone-cta">
+      <div class="phone-icon">
+        <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.7 12.1 19.79 19.79 0 0 1 1.61 3.5 2 2 0 0 1 3.6 1.31h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 9A16 16 0 0 0 15 16.09l.96-.96a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7a2 2 0 0 1 1.72 2.04z"/>
+        </svg>
+      </div>
+      <div class="phone-text">
+        <div class="lbl">Randevu Hattı</div>
+        <div class="num">0532 123 45 67</div>
+      </div>
+    </a>
+
+    <div class="appt-info">
+      <div class="appt-info-item">
+        <strong>Pazartesi – Cuma</strong>
+        <span>09:00 – 20:00</span>
+      </div>
+      <div class="appt-info-item">
+        <strong>Cumartesi</strong>
+        <span>09:00 – 19:00</span>
+      </div>
+      <div class="appt-info-item">
+        <strong>Pazar</strong>
+        <span>10:00 – 17:00</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Bella <span>Studio</span></span>
+      <p>Güzelliğinizi ön plana çıkarmak için buradayız. Kalite, hijyen ve müşteri memnuniyeti bizim önceliğimizdir.</p>
+      <div class="social-links">
+        <a href="#" title="Instagram">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" title="Facebook">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" title="TikTok">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.26 8.26 0 0 0 4.83 1.56V6.8a4.85 4.85 0 0 1-1.06-.11z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Hizmetler</h4>
+      <ul>
+        <li><a href="#hizmetler">Saç Kesimi</a></li>
+        <li><a href="#hizmetler">Saç Boyama</a></li>
+        <li><a href="#hizmetler">Cilt Bakımı</a></li>
+        <li><a href="#hizmetler">Manikür & Pedikür</a></li>
+        <li><a href="#hizmetler">Kaş & Kirpik</a></li>
+        <li><a href="#hizmetler">Masaj</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hızlı Bağlantılar</h4>
+      <ul>
+        <li><a href="#hizmetler">Hizmetlerimiz</a></li>
+        <li><a href="#fiyatlar">Fiyat Listesi</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#yorumlar">Yorumlar</a></li>
+        <li><a href="#randevu">Randevu Al</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>İletişim</h4>
+      <address>
+        <strong style="color:#fff">Adres</strong><br>
+        Bahçelievler Mah. Gül Sokak No:12<br>
+        Kadıköy / İstanbul<br><br>
+        <strong style="color:#fff">Telefon</strong><br>
+        <a href="tel:+905321234567">0532 123 45 67</a><br><br>
+        <strong style="color:#fff">E-posta</strong><br>
+        <a href="mailto:info@bellastudio.com">info@bellastudio.com</a>
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Bella Studio. Tüm hakları saklıdır.</span>
+    <span>Gizlilik Politikası · Kullanım Koşulları</span>
+  </div>
+</footer>
+
+<!-- ── SCROLL TOP ── -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Yukarı çık">
+  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+  // Scroll-top button visibility
+  const btn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Nav compact on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.padding = window.scrollY > 60 ? '12px 6%' : '18px 6%';
+  });
+
+  // Animate numbers on scroll
+  const statNums = document.querySelectorAll('.stat-num');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  statNums.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity .6s, transform .6s';
+    observer.observe(el);
+  });
+
+  // Card fade-in on scroll
+  const cards = document.querySelectorAll('.service-card, .review-card, .price-row');
+  const cardObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, i * 60);
+        cardObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .5s, transform .5s';
+    cardObs.observe(el);
+  });
+</script>
+
+</body>
+</html>
